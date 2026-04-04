@@ -1,5 +1,5 @@
 import { IsArray, IsString, ArrayMinSize } from 'class-validator';
-import { UpdateTrackOrderPayload } from '@beatwave/types';
+import type { UpdateTrackOrderPayload } from '@beatwave/types';
 
 export class UpdateTracksOrderDto implements UpdateTrackOrderPayload {
   @IsArray()

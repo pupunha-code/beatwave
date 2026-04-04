@@ -11,7 +11,7 @@ export default function NavBar() {
   const { user, logout } = useAuth()
   const avatarFallback = user?.name.slice(0, 2).toUpperCase() || 'BW'
   return (
-    <nav className="bg-[--bg-surface] border-2 border-[--border-strong] shadow-[3px_3px_0px_0px_var(--border-strong)] p-4">
+    <nav className="bg-[var(--bg-surface)] border-2 border-[var(--border-strong)] shadow-[3px_3px_0px_0px_var(--border-strong)] p-4">
       <div className="flex justify-between items-center">
         <Link href="/" className="group">
           <Image
@@ -19,7 +19,7 @@ export default function NavBar() {
             alt="beatwave logo"
             width={60}
             height={60}
-            className="w-11.25 h-11.25 md:w-16.25 md:h-16.25 transition-transform duration-200 group-hover:scale-105"
+            className="w-[45px] h-[45px] md:w-[65px] md:h-[65px] transition-transform duration-200 group-hover:scale-105"
           />
         </Link>
 
@@ -29,24 +29,24 @@ export default function NavBar() {
           {user ? (
             <DropdownMenu>
               <DropdownMenuTrigger className="cursor-pointer">
-                <Avatar className="size-11 border-2 border-[--border-strong] transition-shadow duration-200 hover:shadow-[2px_2px_0px_0px_var(--border-strong)]">
+                <Avatar className="size-11 border-2 border-[var(--border-strong)] transition-shadow duration-200 hover:shadow-[2px_2px_0px_0px_var(--border-strong)]">
                   <AvatarImage src={user?.avatars.photo_url} className="object-cover" />
-                  <AvatarFallback className="bg-[--bg-elevated] text-[--text-primary] font-bold">
+                  <AvatarFallback className="bg-[var(--bg-elevated)] text-[var(--text-primary)] font-bold">
                     {avatarFallback}
                   </AvatarFallback>
                 </Avatar>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="bg-[--bg-surface] border-2 border-[--border-strong] shadow-[3px_3px_0px_0px_var(--border-strong)] mt-2">
-                <DropdownMenuItem className="hover:bg-[--bg-elevated] transition-colors duration-200">
+              <DropdownMenuContent className="bg-[var(--bg-surface)] border-2 border-[var(--border-strong)] shadow-[3px_3px_0px_0px_var(--border-strong)] mt-2">
+                <DropdownMenuItem className="hover:bg-[var(--bg-elevated)] transition-colors duration-200">
                   <Link href="/" className="flex gap-2 font-semibold">
-                    <Home className="text-[--accent-blue]" />
-                    <span className="text-[--text-primary]">Home</span>
+                    <Home className="text-[var(--accent-blue)]" />
+                    <span className="text-[var(--text-primary)]">Home</span>
                   </Link>
                 </DropdownMenuItem>
-                <DropdownMenuItem className="hover:bg-[--bg-elevated] transition-colors duration-200">
+                <DropdownMenuItem className="hover:bg-[var(--bg-elevated)] transition-colors duration-200">
                   <Link href="/profile" className="flex gap-2 font-semibold">
-                    <User className="text-[--accent-blue]" />
-                    <span className="text-[--text-primary]">Perfil</span>
+                    <User className="text-[var(--accent-blue)]" />
+                    <span className="text-[var(--text-primary)]">Perfil</span>
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem
@@ -56,17 +56,17 @@ export default function NavBar() {
                   <div className="flex gap-2 font-semibold">
                     <LogOut className="text-red-500" />
                     <span className="text-red-500">Sair</span>
-                  </div>  
+                  </div>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
             <Link
               href={"/login"}
-              className="bg-[--cta-bg] hover:bg-[--cta-hover] text-white font-bold text-sm md:text-base px-5 py-2.5 md:px-6 md:py-3 border-2 border-[--border-strong] shadow-[3px_3px_0px_0px_var(--border-strong)] transition-all duration-200 hover:translate-x-px hover:translate-y-px hover:shadow-[2px_2px_0px_0px_var(--border-strong)]"
+              className="bg-[var(--cta-bg)] hover:bg-[var(--cta-hover)] text-white font-bold text-sm md:text-base px-5 py-2.5 md:px-6 md:py-3 border-2 border-[var(--border-strong)] shadow-[3px_3px_0px_0px_var(--border-strong)] transition-all duration-200 hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_0px_var(--border-strong)]"
             >
               Entrar
-            </Link>   
+            </Link>
           )}
         </div>
       </div>
