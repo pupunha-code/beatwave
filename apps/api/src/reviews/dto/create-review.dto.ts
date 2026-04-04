@@ -8,7 +8,7 @@ import {
   Min,
   Max,
 } from 'class-validator';
-import { CreateReviewPayload } from '@beatwave/types';
+import type { CreateReviewPayload } from '@beatwave/types';
 
 export class CreateReviewDto implements CreateReviewPayload {
   @IsString()

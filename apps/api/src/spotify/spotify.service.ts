@@ -4,7 +4,7 @@ import { ConfigService } from '@nestjs/config';
 import { firstValueFrom } from 'rxjs';
 import * as Buffer from 'buffer';
 import { HttpService } from '@nestjs/axios';
-import { IAlbumSearchResultsResponse } from '@beatwave/types';
+import type { IAlbumSearchResultsResponse } from '@beatwave/types';
 import {
   SpotifyAlbum,
   SpotifyAlbumSearchResponse,
