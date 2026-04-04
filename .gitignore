@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.next/
+.env
+.turbo/
+coverage/
+.claude
+.opencode
+.playwright-mcp
