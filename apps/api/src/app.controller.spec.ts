@@ -1,7 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { ReviewsService } from './reviews/reviews.service';
+import { DrizzleService } from './drizzle/drizzle.service';
 
 describe('AppController', () => {
   let appController: AppController;
@@ -12,9 +12,9 @@ describe('AppController', () => {
       providers: [
         AppService,
         {
-          provide: ReviewsService,
+          provide: DrizzleService,
           useValue: {
-            count: jest.fn(),
+            ping: jest.fn(),
           },
         },
       ],
