@@ -4,6 +4,7 @@ dist/
 .env
 .turbo/
 coverage/
+*.tsbuildinfo
 .claude
 .opencode
 .playwright-mcp
