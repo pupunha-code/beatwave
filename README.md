@@ -1,14 +1,46 @@
 # BeatWave
 
-Monorepo com frontend em Next.js, backend em NestJS, Drizzle ORM centralizado e tipos compartilhados.
+> Avalie álbuns. Reorganize tracklists. Faça a música ser sua.
+
+BeatWave é uma aplicação web open source para quem tem opinião sobre música —
+não só o que ouve, mas *como* um álbum deveria soar. Dê notas, escreva
+resenhas e reorganize qualquer tracklist do jeito que você acha que ela
+deveria ser.
+
+Pensa no Letterboxd, mas para álbuns.
+
+## O que dá pra fazer
+
+- Buscar álbuns via integração com Spotify
+- Escrever reviews e avaliar álbuns com notas de 0.5 a 5 estrelas
+- Reorganizar a tracklist de qualquer álbum do seu jeito
+- Seguir outros usuários e acompanhar suas avaliações
+- Favoritar seus álbuns preferidos
+- Criar seu perfil musical com avatar personalizado
+
+## Stack
+
+| Camada | Tecnologia |
+|---|---|
+| Frontend | Next.js 16, React 19, TanStack Query, Tailwind CSS |
+| Backend | NestJS 11, Better Auth, class-validator |
+| Banco | PostgreSQL 16, Drizzle ORM |
+| Storage | Cloudflare R2 (S3-compatível) |
+| Monorepo | pnpm, Turborepo |
 
 ## Estrutura
 
-1. `apps/web`: frontend
-2. `apps/api`: backend
-3. `packages/database`: Drizzle ORM e client do banco
-4. `packages/types`: tipos compartilhados
-5. `packages/tsconfig`: bases de TypeScript
+```
+beatwave/
+  apps/
+    web/          # Frontend Next.js
+    api/          # Backend NestJS
+  packages/
+    database/     # Schema Drizzle e client do banco
+    types/        # Contratos TypeScript compartilhados
+    tsconfig/     # Bases de TypeScript
+  docs/           # Arquitetura, design system, briefing técnico
+```
 
 ## Requisitos
 
@@ -18,16 +50,16 @@ Monorepo com frontend em Next.js, backend em NestJS, Drizzle ORM centralizado e 
 
 ## Banco local
 
-O projeto sobe um PostgreSQL local via `docker compose` com esta configuracao:
+O projeto sobe um PostgreSQL local via `docker compose` com esta configuração:
 
 1. host `127.0.0.1`
 2. porta `5434`
 3. database `postgres`
-4. usuario `postgres`
+4. usuário `postgres`
 5. senha `root`
 6. schema `beatwave`
 
-URL padrao:
+URL padrão:
 
 ```bash
 postgresql://postgres:root@127.0.0.1:5434/postgres?schema=beatwave
@@ -81,13 +113,13 @@ pnpm install
 
 ## Preparar banco
 
-Gerar uma nova migracao a partir de alteracoes no schema:
+Gerar uma nova migração a partir de alterações no schema:
 
 ```bash
 pnpm db:generate
 ```
 
-Aplicar migracoes pendentes no banco:
+Aplicar migrações pendentes no banco:
 
 ```bash
 pnpm db:migrate
@@ -95,7 +127,7 @@ pnpm db:migrate
 
 ## Rodar em desenvolvimento
 
-Subir banco, aplicar migracoes e iniciar frontend + backend:
+Subir banco, aplicar migrações e iniciar frontend + backend:
 
 ```bash
 pnpm dev
@@ -163,7 +195,7 @@ pnpm install
 pnpm dev
 ```
 
-Quando houver mudanca no schema Drizzle:
+Quando houver mudança no schema Drizzle:
 
 ```bash
 pnpm db:generate
@@ -179,3 +211,26 @@ pnpm lint
 pnpm test
 pnpm build
 ```
+
+## Recursos
+
+| Recurso | Link |
+|---|---|
+| Arquitetura | [`docs/architecture.md`](docs/architecture.md) |
+| Design System | [`docs/design.md`](docs/design.md) |
+| Regras críticas | [`docs/technical-context/briefing/critical-rules.md`](docs/technical-context/briefing/critical-rules.md) |
+| ADRs | [`docs/technical-context/briefing/adrs-summary.md`](docs/technical-context/briefing/adrs-summary.md) |
+| Guia de contribuição | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| Código de conduta | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
+
+## Comunidade
+
+O BeatWave é um projeto open source mantido pela comunidade **Pupunha Code**.
+
+- Quer contribuir? Leia o [guia de contribuição](CONTRIBUTING.md)
+- Precisa de ajuda? Chama a gente no [Discord do Pupunha Code](https://discord.gg/RSbvKPha8R)
+- Quer acompanhar o progresso? Confira as [issues abertas](https://github.com/pupunha-code/beatwave/issues)
+
+## Licença
+
+Este projeto está licenciado sob a [GNU General Public License v3](LICENSE.md).
